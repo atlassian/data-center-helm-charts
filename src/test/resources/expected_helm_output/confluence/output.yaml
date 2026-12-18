@@ -380,6 +380,12 @@ data:
         pathType: null
       nodeSelector: {}
       podAnnotations: {}
+      podDisruptionBudget:
+        annotations: {}
+        enabled: false
+        labels: {}
+        maxUnavailable: null
+        minAvailable: null
       ports:
         hazelcast: 5701
         http: 8091

@@ -1383,6 +1383,15 @@ synchrony:
   #
   replicaCount: 1
 
+  # -- PodDisruptionBudget: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
+  # You can specify only one of maxUnavailable and minAvailable in a single PodDisruptionBudget. When both minAvailable and maxUnavailable are set, maxUnavailable takes precedence.
+  podDisruptionBudget:
+    enabled: false
+    labels: {}
+    annotations: {}
+    minAvailable:
+    maxUnavailable:
+
   # -- Custom annotations that will be applied to all Synchrony pods.
   # When undefined, default to '.Values.podAnnotations' which are Confluence pod annotations (if defined)
   podAnnotations: {}
