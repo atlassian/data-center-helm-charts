@@ -1,0 +1,26 @@
+{{- if and .Values.synchrony.enabled .Values.synchrony.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "synchrony.fullname" . }}
+  labels:
+    {{- include "synchrony.labels" . | nindent 4 }}
+    {{- with .Values.synchrony.podDisruptionBudget.labels }}
+      {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with .Values.synchrony.podDisruptionBudget.annotations }}
+  annotations:
+    {{- range $key, $value := . }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+  {{- end }}
+spec:
+  {{- if not (kindIs "invalid" .Values.synchrony.podDisruptionBudget.maxUnavailable) }}
+  maxUnavailable: {{ .Values.synchrony.podDisruptionBudget.maxUnavailable }}
+  {{- else }}
+  minAvailable: {{ .Values.synchrony.podDisruptionBudget.minAvailable | default 0 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "synchrony.selectorLabels" . | nindent 6 }}
+{{- end }}
