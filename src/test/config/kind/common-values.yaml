@@ -78,8 +78,8 @@ DC_APP_REPLACEME:
         requests:
           cpu: "10m"
           memory: "1G"
-    image:
-      tag: "latest"
+    # Don't override image.tag here: use the chart's pinned Mesh version.
+    # A floating tag (e.g. "latest") can pick up a Mesh release that this chart doesn't support yet.
 
 database:
   type: DB_TYPE_REPLACEME
