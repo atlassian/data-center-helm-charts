@@ -18,7 +18,12 @@ on:
 
 jobs:
   kind-testing:
-    if: ${{ github.event.label.name == 'e2e' || github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+    # Run PR jobs only for branches in this repo (fork PRs get no secrets under pull_request).
+    # Fork PRs: review, push the head to an e2e/pr-<N> branch, and run via workflow_dispatch.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.label.name == 'e2e' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     env:
       # See: https://github.com/kubernetes-sigs/kind/tags
@@ -34,7 +39,6 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
-          allow-unsafe-pr-checkout: true
 
       - name: Pin Kubectl version
         uses: azure/setup-kubectl@v4
