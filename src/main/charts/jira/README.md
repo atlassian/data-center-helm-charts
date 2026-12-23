@@ -1,6 +1,6 @@
 # jira
 
-![Version: 2.0.22](https://img.shields.io/badge/Version-2.0.22-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 11.3.14](https://img.shields.io/badge/AppVersion-11.3.14-informational?style=flat-square)
+![Version: 2.0.22](https://img.shields.io/badge/Version-2.0.22-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 11.3.15](https://img.shields.io/badge/AppVersion-11.3.15-informational?style=flat-square)
 
 A chart for installing Jira Data Center on Kubernetes
 
@@ -18,7 +18,7 @@ Kubernetes: `>=1.21.x-0`
 | Repository | Name | Version |
 |------------|------|---------|
 | https://atlassian.github.io/data-center-helm-charts | common | 1.2.7 |
-| https://opensearch-project.github.io/helm-charts | opensearch | 3.5.0 |
+| https://opensearch-project.github.io/helm-charts | opensearch | 3.11.0 |
 
 ## Values
 
